@@ -1,2 +1,135 @@
 # Backdrop-Vita-Launcher
-A ps vita launcher
+
+A console-style game launcher for the PS Vita. It puts your Vita games, ports, PSP and PS1 bubbles, RetroArch ROMs and homebrew in one place, with a full-screen picture behind the game you pick.
+
+Version 2.01, by Gavidoc01. Tested on a PS Vita 1000 and a PS Vita 2000.
+
+
+## What it does
+
+- Finds your games and sorts them into tabs, with favorites and recently played first
+- Downloads covers, backgrounds, descriptions and release years over Wi-Fi
+- Shows play time if you use the TrackPlug or BetterTrackPlug plugin
+- Plays its own music while you browse, or yours, with different music for each tab if you like
+- Can draw its home screen icon from your own games
+- Can open by itself when the Vita starts, or after you close a game
+- Works with buttons or touch, and needs no computer after it's installed
+
+Backdrop comes with no games, ROMs, game art or API keys.
+
+## Install
+
+1. Back up your memory card.
+2. In HENkaku Settings, turn on **Enable Unsafe Homebrew**. Backdrop needs it to list and start your games.
+3. Copy `Backdrop.vpk` to your Vita and install it with VitaShell. Accept the extended permissions warning.
+4. Open Backdrop.
+
+To update, delete the old Backdrop bubble first, then install the new VPK. Your art, keys and favorites are in `ux0:data/Backdrop`, which deleting the bubble leaves alone.
+
+## Buttons
+
+| Button | What it does |
+|---|---|
+| Left / Right | Browse |
+| L / R | Change tab |
+| X | Play |
+| Square | Add to or remove from favorites |
+| Triangle | Options: rename, move to another tab, hide, download art, website keys, open automatically |
+| Select | Download missing art and descriptions |
+| Start | Look for new or removed games, and show hidden ones again |
+| Up / Down | Music on or off / next track |
+
+By touch, tap a game to pick it and tap again to play. Hold a game for its options. Swipe below the games to change tabs.
+
+## Where games come from
+
+| Kind | How Backdrop finds it |
+|---|---|
+| Vita games, ports, homebrew | Everything installed in `ux0:app` |
+| PSP and PS1 | Games with an Adrenaline bubble |
+| ROMs | Needs RetroArch. Put them in `ux0:data/Backdrop/roms/<system>` or `uma0:data/Backdrop/roms/<system>` |
+
+The systems are `nes`, `snes`, `gb`, `gbc`, `gba`, `genesis`, `sms`, `gg`, `pce`, `arcade` and `ps1`. Press Start after you add games.
+
+## Downloading art
+
+Connect to Wi-Fi and press Select. Art you added yourself is never replaced.
+
+- **Vita, PSP and PS1 covers** are found by title ID.
+- **ROM covers** are found by file name, so names like `Super Metroid (USA).sfc` work best. Arcade ROMs aren't supported.
+- **Backgrounds** come from the game itself, then SteamGridDB, then the Steam store.
+- **Descriptions** come from Wikipedia, TheGamesDB, Steam, DuckDuckGo and Wikidata. The source is shown on screen.
+
+If a game gets the wrong art, rename it with Triangle and choose **Redownload art & info**. If something goes wrong, look in `ux0:data/Backdrop/download_log.txt`. Keys are never written in it.
+
+If downloads are slow, press Triangle and choose **Speed check**. Some memory cards take many seconds to make each new file, and that shows it.
+
+### Free website keys (optional)
+
+SteamGridDB finds many more backgrounds, and TheGamesDB finds more descriptions. Each needs your own free key.
+
+1. For SteamGridDB, sign in at steamgriddb.com and create a key under Preferences > API. For TheGamesDB, request one on their site.
+2. In Backdrop, press Triangle, choose **Website keys**, and type it in. Backdrop tests it right away.
+
+On a computer, it's easier to save each key by itself in a text file:
+
+- `ux0:data/Backdrop/steamgriddb_key.txt`
+- `ux0:data/Backdrop/thegamesdb_key.txt`
+
+Keep your keys private.
+
+### Safe connections
+
+Backdrop checks that each secure website is genuine before it sends or downloads anything. That needs the right date and time on your Vita. If every site is refused, check those first.
+
+Backdrop contacts only the sites it gets art and descriptions from. It sends them the names or title IDs of the games it's looking up, and your key if the site needs one. It doesn't collect anything about you.
+
+## Your own art and music
+
+Save pictures as PNG, named after the title ID or the ROM's file name:
+
+- Covers: `ux0:data/Backdrop/covers/TITLEID.png` or `covers/snes/ROM NAME.png`
+- Backgrounds: the same names in `ux0:data/Backdrop/backgrounds/`. 960x544 is the best size.
+- Music (mp3, ogg, opus or wav): `ux0:data/Backdrop/music/`. For music in one tab only, use a folder inside it such as `music/vita`, `music/psp` or `music/home`.
+
+## Opening Backdrop automatically
+
+The first time it starts, Backdrop asks if you'd like it to open when the Vita starts, after you close a game, or both. To change that later, press Triangle and choose **Open automatically**.
+
+This uses [Return to Launcher](https://github.com/jimbob4000/Vita-Return-to-Launcher) 1.3.0 by jimbob4000, a separate plugin that comes with Backdrop. Its author has only tested it on firmware 3.65. Backdrop's part has been tested on a real Vita. Read the way back below first. If you say yes, Backdrop:
+
+1. Saves a copy of your plugin list as `config_backdrop_backup.txt`, next to the list itself (`ux0:tai/config.txt` if you have one, otherwise `ur0:tai/config.txt`)
+2. Copies the plugin to `ur0:tai/` and adds one line to the list
+3. Checks the list, and puts the old one back if anything else changed
+
+If you already use Return to Launcher, only its settings change. If you have another plugin that opens a launcher, Backdrop leaves everything alone, because two at once can freeze the home screen.
+
+Plugins only load after HENkaku or taiHEN is running. If you have to start HENkaku yourself after each restart, Backdrop can't open before then.
+
+- **To skip it once,** hold Up on the D-pad while the Vita starts.
+- **If the home screen doesn't start properly,** turn the Vita off and hold L while you turn it on. That is meant to skip all plugins. Then, in VitaShell, make an empty folder called `off` in `ux0:data/ReturnToLauncher`, or take the `return-to-launcher.suprx` line out of the plugin list.
+
+## Settings
+
+Edit `ux0:app/BKDP00001/config.lua` in VitaShell, then restart Backdrop. Each setting has a note next to it. Installing an update puts the original settings back. To keep yours, put them in `ux0:data/Backdrop/settings.lua` instead, like this:
+
+```lua
+return { clock24 = true, music_volume = 40 }
+```
+
+## Remove
+
+If Backdrop opens automatically, turn that off first: press Triangle, choose **Open automatically**, then **Remove the plugin** or **Never**. Then delete the bubble in the usual way. To remove your art, keys, favorites and ROMs too, delete `ux0:data/Backdrop`.
+
+## License and credits
+
+Copyright (C) 2026 Gavidoc01. Backdrop is free software under the GNU General Public License, version 3 (GPL-3.0). It comes with no warranty.
+
+Backdrop was made with Claude, Anthropic's AI assistant. Claude wrote the code and made the artwork and music. The author decided how it should work and tested it on real Vitas.
+
+Backdrop runs on a changed version of [lpp-vita](https://github.com/Rinnegatamante/lpp-vita) by Rinnegatamante, based on [jimbob4000's fork](https://github.com/jimbob4000/lpp-vita) for RetroFlow. It also uses code by cy33hc and xerpi. Everything it includes is listed in `licenses/THIRD-PARTY.txt`, and the full source is in `Backdrop-2.01-source.zip`.
+
+Covers come from the HexFlow covers archive kept by jimbob4000 and from libretro's thumbnail server. Other art and text come from SteamGridDB, Steam, Wikipedia, Wikidata, DuckDuckGo and TheGamesDB. These services aren't partners of Backdrop, and the art belongs to its owners.
+
+Backdrop is a fan-made project. It isn't made or approved by Sony. PlayStation, PS Vita and PSP are trademarks of Sony Interactive Entertainment.
+
