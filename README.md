@@ -1,5 +1,5 @@
 
-![Backdrop: your library, their art, your Vita's screen](pictures/banner.jpg)
+![Backdrop: Your Library, Your Art, Your Vita Screen](pictures/banner.jpg)
 
 # Backdrop Vita Launcher
 
