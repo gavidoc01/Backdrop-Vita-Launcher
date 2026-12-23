@@ -1,9 +1,25 @@
 
+![Backdrop: your library, their art, your Vita's screen](pictures/banner.jpg)
+
 # Backdrop-Vita-Launcher
 
 A console-style game launcher for the PS Vita. It puts your Vita games, ports, PSP and PS1 bubbles, RetroArch ROMs and homebrew in one place, with a full-screen picture behind the game you pick.
 
 Version 2.02, by Gavidoc01. Tested on a PS Vita 1000 and a PS Vita 2000.
+
+## Pictures
+
+<img width="432" alt="Ratchet &amp; Clank Collection on the Home tab" src="pictures/ratchet-and-clank.png" />
+<img width="432" alt="Muramasa Rebirth on the Home tab" src="pictures/muramasa-rebirth.png" />
+<img width="432" alt="Sly Cooper: Thieves in Time on the Home tab" src="pictures/sly-cooper.png" />
+<img width="432" alt="Lumines Electronic Symphony on the Vita tab" src="pictures/lumines.png" />
+<img width="432" alt="The options menu" src="pictures/options-menu.png" />
+<img width="432" alt="The options menu offering an update" src="pictures/update-menu.png" />
+
+These and the banner were made on a computer from Backdrop's own screens. Game covers and art belong to their owners and don't come with Backdrop.
+
+On a real PS Vita:
+
 <img width="432" height="324" alt="IMG_4951" src="https://github.com/user-attachments/assets/b7e0921a-5629-4eae-b7ca-18082e2fe8e0" />
 <img width="432" height="324" alt="IMG_4954" src="https://github.com/user-attachments/assets/491d2473-0ba8-4e67-abd0-a9627d25dfcb" />
 <img width="432" height="324" alt="IMG_4953" src="https://github.com/user-attachments/assets/ceae4fa5-6457-4f30-bc66-025c9bcbedd6" />
