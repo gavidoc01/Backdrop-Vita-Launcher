@@ -3,7 +3,7 @@
 
 A console-style game launcher for the PS Vita. It puts your Vita games, ports, PSP and PS1 bubbles, RetroArch ROMs and homebrew in one place, with a full-screen picture behind the game you pick.
 
-Version 2.01, by Gavidoc01. Tested on a PS Vita 1000 and a PS Vita 2000.
+Version 2.02, by Gavidoc01. Tested on a PS Vita 1000 and a PS Vita 2000.
 <img width="432" height="324" alt="IMG_4951" src="https://github.com/user-attachments/assets/b7e0921a-5629-4eae-b7ca-18082e2fe8e0" />
 <img width="432" height="324" alt="IMG_4954" src="https://github.com/user-attachments/assets/491d2473-0ba8-4e67-abd0-a9627d25dfcb" />
 <img width="432" height="324" alt="IMG_4953" src="https://github.com/user-attachments/assets/ceae4fa5-6457-4f30-bc66-025c9bcbedd6" />
@@ -16,8 +16,10 @@ Version 2.01, by Gavidoc01. Tested on a PS Vita 1000 and a PS Vita 2000.
 - Downloads covers, backgrounds, descriptions and release years over Wi-Fi
 - Shows play time if you use the TrackPlug or BetterTrackPlug plugin
 - Plays its own music while you browse, or yours, with different music for each tab if you like
+- Shows the time, battery and Wi-Fi strength
 - Can draw its home screen icon from your own games
 - Can open by itself when the Vita starts, or after you close a game
+- Finds and installs its own updates
 - Works with buttons or touch, and needs no computer after it's installed
 
 Backdrop comes with no games, ROMs, game art or API keys.
@@ -29,7 +31,17 @@ Backdrop comes with no games, ROMs, game art or API keys.
 3. Copy `Backdrop.vpk` to your Vita and install it with VitaShell. Accept the extended permissions warning.
 4. Open Backdrop.
 
-To update, delete the old Backdrop bubble first, then install the new VPK. Your art, keys and favorites are in `ux0:data/Backdrop`, which deleting the bubble leaves alone.
+## Updates
+
+Each time it starts, once your games are on screen, Backdrop asks GitHub if there is a newer version. If there is, press Triangle and choose **Update to**. Backdrop downloads it, checks it, replaces only the files that changed and opens again. If it doesn't come back by itself, open it. If the new version can't start, Backdrop goes back to the one you had.
+
+Your art, keys and favorites are in `ux0:data/Backdrop`, which an update leaves alone. A `config.lua` you've changed and an icon made from your own games stay too.
+
+To turn that off, set `check_updates = false`. **Check for updates** in the Triangle menu still works.
+
+2.01 can't update itself. If you have it, delete its bubble and install this VPK once. Your art, keys and favorites stay.
+
+If an update ever goes wrong, delete the Backdrop bubble and install the newest `Backdrop.vpk` with VitaShell. Look in `ux0:data/Backdrop/update_log.txt` for the reason.
 
 ## Buttons
 
@@ -39,7 +51,7 @@ To update, delete the old Backdrop bubble first, then install the new VPK. Your 
 | L / R | Change tab |
 | X | Play |
 | Square | Add to or remove from favorites |
-| Triangle | Options: rename, move to another tab, hide, download art, website keys, open automatically |
+| Triangle | Options: rename, move to another tab, hide, download art, website keys, open automatically, check for updates |
 | Select | Download missing art and descriptions |
 | Start | Look for new or removed games, and show hidden ones again |
 | Up / Down | Music on or off / next track |
@@ -87,7 +99,7 @@ Keep your keys private.
 
 Backdrop checks that each secure website is genuine before it sends or downloads anything. That needs the right date and time on your Vita. If every site is refused, check those first.
 
-Backdrop contacts only the sites it gets art and descriptions from. It sends them the names or title IDs of the games it's looking up, and your key if the site needs one. It doesn't collect anything about you.
+Backdrop contacts only the sites it gets art and descriptions from, and GitHub to look for updates. GitHub is told only which version of Backdrop is asking. The other sites get the names or title IDs of the games it's looking up, and your key if the site needs one. It doesn't collect anything about you.
 
 ## Your own art and music
 
@@ -130,9 +142,9 @@ If Backdrop opens automatically, turn that off first: press Triangle, choose **O
 
 Copyright (C) 2026 Gavidoc01. Backdrop is free software under the GNU General Public License, version 3 (GPL-3.0). It comes with no warranty.
 
-Backdrop was made with Claude, Anthropic's AI assistant. Claude wrote the code and made the artwork and music. The author decided how it should work and tested it on real Vitas.
+Backdrop was made with Claude, Anthropic's AI assistant. Claude wrote the code and made the music and the rest of the artwork. The start page background was made with ChatGPT. The author decided how it should work and tested it on real Vitas.
 
-Backdrop runs on a changed version of [lpp-vita](https://github.com/Rinnegatamante/lpp-vita) by Rinnegatamante, based on [jimbob4000's fork](https://github.com/jimbob4000/lpp-vita) for RetroFlow. It also uses code by cy33hc and xerpi. Everything it includes is listed in `licenses/THIRD-PARTY.txt`, and the full source is in `Backdrop-2.01-source.zip`.
+Backdrop runs on a changed version of [lpp-vita](https://github.com/Rinnegatamante/lpp-vita) by Rinnegatamante, based on [jimbob4000's fork](https://github.com/jimbob4000/lpp-vita) for RetroFlow. It also uses code by cy33hc and xerpi. Everything it includes is listed in `licenses/THIRD-PARTY.txt`, and the full source is in `Backdrop-2.02-source.zip`.
 
 Covers come from the HexFlow covers archive kept by jimbob4000 and from libretro's thumbnail server. Other art and text come from SteamGridDB, Steam, Wikipedia, Wikidata, DuckDuckGo and TheGamesDB. These services aren't partners of Backdrop, and the art belongs to its owners.
 
