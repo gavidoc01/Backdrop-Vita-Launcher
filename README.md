@@ -1,9 +1,9 @@
 
 ![Backdrop: your library, their art, your Vita's screen](pictures/banner.jpg)
 
-# Backdrop-Vita-Launcher
+# Backdrop Vita Launcher
 
-A console-style game launcher for the PS Vita. It puts your Vita games, ports, PSP and PS1 bubbles, RetroArch ROMs and homebrew in one place, with a full-screen picture behind the game you pick.
+A console style game launcher for the PS Vita. It puts your Vita games, ports, PSP and PS1 bubbles, RetroArch ROMs and homebrew in one place, with a full-screen picture behind the game you pick.
 
 Version 2.02, by Gavidoc01. Tested on a PS Vita 1000 and a PS Vita 2000.
 
@@ -21,7 +21,7 @@ These and the banner were made on a computer from Backdrop's own screens. Game c
 ## What it does
 
 - Finds your games and sorts them into tabs, with favorites and recently played first
-- Downloads covers, backgrounds, descriptions and release years over Wi-Fi
+- Downloads covers, backgrounds, descriptions and release years over WiFi
 - Shows play time if you use the TrackPlug or BetterTrackPlug plugin
 - Plays its own music while you browse, or yours, with different music for each tab if you like
 - Shows the time, battery and Wi-Fi strength
